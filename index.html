@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Облигации | IPO | SPO — аналитический обзор</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f7fc;
+            margin: 0;
+            padding: 24px 20px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 0 0 0.25rem 0;
+            background: linear-gradient(135deg, #0f2b3d, #1e4a76);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .sub {
+            color: #475569;
+            margin-bottom: 1.8rem;
+            border-left: 4px solid #3b82f6;
+            padding-left: 16px;
+        }
+        /* легенда */
+        .legend {
+            background: white;
+            border-radius: 20px;
+            padding: 12px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.8rem;
+            border: 1px solid #e2edf2;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+        .badge {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        /* фильтры */
+        .filter-bar {
+            background: white;
+            border-radius: 18px;
+            padding: 12px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 40px;
+        }
+        .filter-group label {
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        select, input {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 30px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+        }
+        /* вкладки */
+        .tab-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #dce5ec;
+            padding-bottom: 8px;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 8px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: 0.2s;
+            color: #2c3e66;
+        }
+        .tab-btn.active {
+            background: #1e293b;
+            color: white;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #e2edf2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            min-width: 950px;
+        }
+        th {
+            background: #f1f6fa;
+            padding: 14px 10px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 1px solid #d4e0e9;
+        }
+        td {
+            padding: 11px 10px;
+            border-bottom: 1px solid #eef2f6;
+        }
+        tr:hover td {
+            background-color: #fefce8;
+        }
+        .yield-high {
+            background-color: #d1fae5 !important;
+            font-weight: 700;
+            border-radius: 16px;
+        }
+        .yield-low {
+            background-color: #ffedd5 !important;
+        }
+        .risk-row {
+            background-color: #ffe4e6;
+        }
+        .chip {
+            background: #e6f0ff;
+            border-radius: 20px;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            margin-left: 6px;
+            white-space: nowrap;
+        }
+        .footer-note {
+            font-size: 0.7rem;
+            text-align: center;
+            color: #5b6e8c;
+            margin-top: 20px;
+            border-top: 1px solid #dce5ec;
+            padding-top: 14px;
+        }
+        .icon-em {
+            font-size: 1rem;
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📈 Облигации · IPO · SPO</h1>
+    <div class="sub">Доходность, рейтинги, ключевые параметры — обновлено 3 июня 2026</div>
+
+    <div class="legend">
+        <div class="legend-item"><span class="badge" style="background:#dcfce7;"></span> Доходность >20%</div>
+        <div class="legend-item"><span class="badge" style="background:#ffedd5;"></span> Доходность <12%</div>
+        <div class="legend-item"><span class="badge" style="background:#ffe4e6;"></span> Рейтинг ≤ BBB- (повышенный риск)</div>
+        <div class="legend-item">🔄 Амортизация &nbsp; 🔁 Оферта &nbsp; 🌍 Валютный &nbsp; ⭐ Только для квалов</div>
+        <div class="legend-item">📈 Флоатер: купон = Ключ.ставка + спред</div>
+    </div>
+
+    <div class="tab-bar">
+        <button class="tab-btn active" data-tab="upcoming">📅 Предстоящие размещения</button>
+        <button class="tab-btn" data-tab="placed">📊 Размещённые облигации</button>
+        <button class="tab-btn" data-tab="summary">⚡ Сравнение (Sales Points)</button>
+    </div>
+
+    <!-- Вкладка 1: Предстоящие -->
+    <div id="upcomingPanel" class="tab-panel" style="display: block;">
+        <div class="filter-bar">
+            <div class="filter-group"><label>🔍 Поиск</label><input type="text" id="searchUp" placeholder="название, эмитент"></div>
+            <div class="filter-group"><label>⭐ Рейтинг</label><select id="ratingUp"><option value="all">Все</option><option>A</option><option>AA-</option><option>А+</option><option>ВВВ+</option><option>AA-</option><option>-</option></select></div>
+            <div class="filter-group"><label>💵 Валюта</label><select id="currencyUp"><option value="all">Все</option><option>RUB</option><option>CNY</option><option>USD</option></select></div>
+        </div>
+        <div class="table-wrapper">
+            <table id="tableUpcoming">
+                <thead>
+                    <tr><th>Наименование</th><th>Валюта</th><th>Рейтинг</th><th>Ставка / формула</th><th>Тип</th><th>Купон период</th><th>Погашение</th><th>Дата сбора</th><th>Особенности</th><th>Квалифицир.</th></tr>
+                </thead>
+                <tbody id="upcomingBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Вкладка 2: Размещённые -->
+    <div id="placedPanel" class="tab-panel" style="display: none;">
+        <div class="filter-bar">
+            <div class="filter-group"><label>🔍 Поиск</label><input type="text" id="searchPl" placeholder="название"></div>
+            <div class="filter-group"><label>⭐ Рейтинг</label><select id="ratingPl"><option value="all">Все</option><option>AAA</option><option>AA+</option><option>AA-</option><option>A+</option><option>A</option><option>A-</option><option>BBB+</option><option>BBB</option><option>BBB-</option><option>BB-</option><option>B</option></select></div>
+            <div class="filter-group"><label>💵 Валюта</label><select id="currencyPl"><option value="all">Все</option><option>RUB</option><option>USD</option><option>CNY</option></select></div>
+        </div>
+        <div class="table-wrapper">
+            <table id="tablePlaced">
+                <thead>
+                    <tr><th>Наименование</th><th>ISIN</th><th>Валюта</th><th>Рейтинг</th><th>Ставка/спред</th><th>Цена, %</th><th>Тек.доходность (YTM)</th><th>Срок (лет)</th><th>Аморт.</th><th>Оферта</th></tr>
+                </thead>
+                <tbody id="placedBody"></tbody>
+            </table>
+        </div>
+        <div class="footer-note">* Доходность для фикс. купона = (годовой купон / цена) × 100%; для флоатеров расчёт при ключевой ставке 21%; для дисконтных облигаций — простая доходность к погашению.</div>
+    </div>
+
+    <!-- Вкладка 3: Сравнение ключевых выпусков -->
+    <div id="summaryPanel" class="tab-panel" style="display: none;">
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Выпуск</th><th>Рейтинг</th><th>Доходность</th><th>Ключевое преимущество</th><th>Основной риск</th><th>Удобство</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Аэрофьюлз 003Р-01</strong></td><td>A</td><td>~20%</td><td>Поручительство группы, высокая ставка</td><td>Зависимость от авиаотрасли</td><td>Квартальные выплаты, ликвидность</td></tr>
+                    <tr><td><strong>Глоракс 001Р-05</strong></td><td>BBB+</td><td>~21%</td><td>Ежемесячный купон, девелопер с IPO</td><td>Риски строительства, высокая ставка</td><td>Низкий порог 1000₽, частые выплаты</td></tr>
+                    <tr><td><strong>СФО Сплит Финанс</strong></td><td>AAA</td><td>~17%</td><td>Надёжность AAA, обеспечение рассрочками Яндекс</td><td>Сложная структура секьюритизации</td><td>Амортизация, высший рейтинг</td></tr>
+                    <tr><td><strong>Акрон (CNY)</strong></td><td>AA</td><td>6.8–8% в юанях</td><td>Валютный хедж, низкий долг</td><td>Цикличность цен на удобрения</td><td>Ежемесячные купоны, выбор валюты выплат</td></tr>
+                    <tr><td><strong>Полипласт П02-БО-13</strong></td><td>A</td><td>~19.8%</td><td>Лидер химдобавок, амортизация</td><td>Зависимость от строительного сектора</td><td>Ежемесячный доход, сложный процент</td></tr>
+                    <tr><td><strong>Софтлайн 002Р-02</strong></td><td>A+</td><td>~20%</td><td>ИТ-импортозамещение, господдержка</td><td>Агрессивные M&A, долговая нагрузка</td><td>Ежемесячные купоны, высокая ликвидность</td></tr>
+                    <tr><td><strong>Газпром капитал USD</strong></td><td>AAA</td><td>7.5% в USD</td><td>Валютная защита, эталонная надёжность</td><td>Курсовые риски (обратная сторона)</td><td>Ежемесячные выплаты в рублях по курсу ЦБ</td></tr>
+                    <tr><td><strong>Селигдар 001Р-10</strong></td><td>AA-</td><td>~17%</td><td>Золото + монополия на олово</td><td>Волатильность сырья</td><td>Амортизация, привязка к золоту</td></tr>
+                    <tr><td><strong>ОДК 001Р-01/02</strong></td><td>A+</td><td>17% / КС+3.75%</td><td>Стратегическое двигателестроение, госгарантии</td><td>Убытки по МСФО, большие капзатраты</td><td>Ежемесячный купон, стабильность</td></tr>
+                    <tr><td><strong>Каршеринг Руссия 001Р-08</strong></td><td>BBB+</td><td>~22%</td><td>Лидер каршеринга, амортизация</td><td>Высокий долг, негативный прогноз</td><td>Сверхвысокий ежемесячный купон</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer-note">Детальные Sales Points — в исходном файле. Таблица отражает ключевые тезисы ведущих выпусков.</div>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 1. Данные предстоящих размещений
+    // --------------------------------------------------------------
+    const upcomingBonds = [
+        { name: "Полипласт П02-БО-16", currency: "RUB", rating: "A", rate: "17.75%", type: "Фикс", period: "30д", maturity: "3 года", collection: "20.05.2026", features: "", qualified: false },
+        { name: "ГТЛК 002Р-13*", currency: "RUB", rating: "AA-", rate: "16.25%", type: "Фикс", period: "30д", maturity: "4 года", collection: "21.05.2026", features: "амортизация", qualified: false },
+        { name: "ИНАРКТИКА 002Р-06", currency: "RUB", rating: "А+", rate: "КС+3.5%", type: "Флоатер", period: "30д", maturity: "3 года", collection: "28.05.2026", features: "", qualified: true },
+        { name: "«Каршеринг Руссия» 001Р-08*", currency: "RUB", rating: "ВВВ+", rate: "22.0%", type: "Фикс", period: "30д", maturity: "3 года", collection: "до 29.05", features: "амортизация", qualified: false },
+        { name: "Трансмашхолдинг ПБО-08", currency: "RUB", rating: "АА-", rate: "КС+2.1%", type: "Флоатер", period: "30д", maturity: "3 года", collection: "02.06.2026", features: "", qualified: false },
+        { name: "ЗПИФ «Акцент 5»", currency: "RUB", rating: "-", rate: "целевая 19-21%", type: "Фикс", period: "30д", maturity: "14 лет", collection: "—", features: "ЗПИФ", qualified: false },
+        { name: "ИПИФ «Квантовые решения»", currency: "RUB", rating: "-", rate: "ср.год 33,75%", type: "Спекул.", period: "-", maturity: "-", collection: "до 29.05", features: "высокориск", qualified: true }
+    ];
+
+    // --------------------------------------------------------------
+    // 2. Размещённые облигации с реальными параметрами
+    // --------------------------------------------------------------
+    const placedBonds = [
+        { name:"Аэрофьюлз 003Р-01", isin:"RU000A10E4Y1", currency:"RUB", rating:"A", rateVal:20.0, rateType:"fixed", price:105.5, term:2.5, amort:false, offer:false, spread:0, isDiscount:false },
+        { name:"Глоракс 001Р-05", isin:"RU000A10E655", currency:"RUB", rating:"BBB+", rateVal:20.5, rateType:"fixed", price:106.36, term:3.5, amort:false, offer:false },
+        { name:"СФО Сплит Финанс 4-00908-R-001P***", isin:"RU000A10DNX7", currency:"RUB", rating:"AAA", rateVal:17.3, rateType:"fixed", price:101.31, term:1.9, amort:true, offer:false },
+        { name:"Акрон БО-002Р-02*", isin:"RU000A10E6T6", currency:"CNY", rating:"AA", rateVal:6.8, rateType:"fixed", price:97.04, term:2.6, amort:true, offer:false },
+        { name:"Полипласт П02-БО-13", isin:"RU000A10DZK8", currency:"RUB", rating:"A", rateVal:19.45, rateType:"fixed", price:103.84, term:2.0, amort:false, offer:false },
+        { name:"реСтор 001Р-3", isin:"RU000A10E7K3", currency:"RUB", rating:"A-", rateVal:18.75, rateType:"fixed", price:102.41, term:2.0, amort:false },
+        { name:"ГПБ 006Р-04Р", isin:"RU000A10DMP5", currency:"RUB", rating:"AA+", rateVal:0, rateType:"discount", price:53.62, term:4.9167, isDiscount:true },
+        { name:"Софтлайн 002Р-02", isin:"RU000A10EA08", currency:"RUB", rating:"BBB+", rateVal:19.5, rateType:"fixed", price:106.33, term:2.83, amort:false },
+        { name:"Газпром капитал БО-003Р-18", isin:"RU000A10E9Y0", currency:"USD", rating:"AAA", rateVal:7.5, rateType:"fixed", price:97.85, term:5.0, amort:false },
+        { name:"Аренза-Про 001Р-07*", isin:"RU000A10EAB8", currency:"RUB", rating:"BBB", rateVal:19.0, rateType:"fixed", price:104.78, term:3.0, amort:true },
+        { name:"Селигдар 001Р-10*", isin:"RU000A10EC22", currency:"RUB", rating:"AA-", rateVal:16.65, rateType:"fixed", price:101.61, term:3.0, amort:true },
+        { name:"Азот 001Р-02**", isin:"RU000A10EA40", currency:"RUB", rating:"A+", rateVal:16.5, rateType:"fixed", price:102.35, term:2.0, amort:false, offer:true },
+        { name:"СИБУР Холдинг 001Р-09", isin:"RU000A10ECK5", currency:"USD", rating:"AAA", rateVal:7.5, rateType:"fixed", price:102.2, term:3.0, amort:false },
+        { name:"АйДи Коллект 001Р-07***", isin:"RU000A10EDV0", currency:"RUB", rating:"BBB-", rateVal:20.75, rateType:"fixed", price:100.4, term:2.0, amort:true, offer:true },
+        { name:"ФосАгро БО-02-05", isin:"RU000A10EER6", currency:"CNY", rating:"AAA", rateVal:8.0, rateType:"fixed", price:100.8, term:3.2, amort:false },
+        { name:"ООО \"ПКФ\" 001Р-01**", isin:"RU000A10E7U2", currency:"RUB", rating:"B", rateVal:26.5, rateType:"fixed", price:95.01, term:3.0, amort:false, offer:true },
+        { name:"АКВИЛОН-ЛИЗИНГ БО-05-001Р*", isin:"RU000A10EDB2", currency:"RUB", rating:"BBB-", rateVal:0, rateType:"floating", price:99.5, term:3.0, amort:true, spread:6.5 },
+        { name:"ООО \"ИЛОН\" 001Р-01", isin:"RU000A10EG44", currency:"RUB", rating:"BBB+", rateVal:17.7, rateType:"fixed", price:102.57, term:2.0, amort:false },
+        { name:"МГКЛ 001РS-02", isin:"MGKL1P2.SPB", currency:"RUB", rating:"BB-", rateVal:24.5, rateType:"fixed", price:98.5, term:5.0, amort:false },
+        { name:"Селектел 001Р-07R", isin:"RU000A10EEZ9", currency:"RUB", rating:"AA-", rateVal:15.0, rateType:"fixed", price:102.79, term:3.0, amort:false },
+        { name:"ООО \"Сэтл Групп\" 002Р-07", isin:"RU000A10EK06", currency:"RUB", rating:"A", rateVal:16.5, rateType:"fixed", price:101.08, term:2.0, amort:false },
+        { name:"ООО Р-Вижн 001Р-03", isin:"RU000A10EKZ6", currency:"RUB", rating:"A+", rateVal:15.25, rateType:"fixed", price:101.93, term:3.0, amort:false },
+        { name:"ПКО \"ПКБ\" 001Р-10*", isin:"RU000A10EMF4", currency:"RUB", rating:"A", rateVal:0, rateType:"floating", price:99.71, term:3.0, amort:true, spread:3.5 },
+        { name:"ГТЛК 002Р-12*", isin:"RU000A10EMU3", currency:"RUB", rating:"AA-", rateVal:16.25, rateType:"fixed", price:100.66, term:4.0, amort:true },
+        { name:"Полипласт П02-БО-14", isin:"RU000A10ECX8", currency:"USD", rating:"A", rateVal:12.75, rateType:"fixed", price:102.4, term:3.5, amort:false },
+        { name:"Полипласт П02-БО-15", isin:"RU000A10ECW0", currency:"CNY", rating:"A", rateVal:12.25, rateType:"fixed", price:101.0, term:3.5, amort:false },
+        { name:"Роделен 002Р-5***", isin:"RU000A10EQD0", currency:"RUB", rating:"BBB", rateVal:22.0, rateType:"fixed", price:100.03, term:5.0, amort:true, offer:true },
+        { name:"ОДК 001Р-01", isin:"RU000A10ES32", currency:"RUB", rating:"A+", rateVal:17.0, rateType:"fixed", price:102.77, term:3.0, amort:false },
+        { name:"ОДК 001Р-02", isin:"RU000A10ES16", currency:"RUB", rating:"A+", rateVal:0, rateType:"floating", price:102.57, term:2.0, amort:false, spread:3.75 },
+        { name:"АБЗ-1 серии 002Р-06*", isin:"RU000A10EW51", currency:"RUB", rating:"A-", rateVal:17.5, rateType:"fixed", price:100.06, term:3.0, amort:true },
+        { name:"«Селигдар» 001Р-11*", isin:"RU000A10EXW6", currency:"RUB", rating:"AA-", rateVal:15.75, rateType:"fixed", price:99.79, term:3.0, amort:true },
+        { name:"«Группа ЛСР» 002Р-01*", isin:"RU000A10EYH5", currency:"RUB", rating:"A", rateVal:15.65, rateType:"fixed", price:100.09, term:3.0, amort:true },
+        { name:"\"АйДи Коллект\" 001Р-08***", isin:"RU000A10F0W2", currency:"RUB", rating:"BBB-", rateVal:20.25, rateType:"fixed", price:100.0, term:4.0, amort:true, offer:true },
+        { name:"«Акрон» БО-002Р-03*", isin:"RU000A10F108", currency:"CNY", rating:"AA-", rateVal:7.85, rateType:"fixed", price:98.3, term:3.5, amort:true },
+        { name:"АО ЛК «Роделен» 001Р-04***", isin:"RU000A105SK4", currency:"RUB", rating:"BBB", rateVal:20.0, rateType:"fixed", price:99.34, term:1.7, amort:true, offer:true },
+        { name:"\"ТрансКонтейнер\" П02-03", isin:"RU000A10F470", currency:"RUB", rating:"AA-", rateVal:16.5, rateType:"fixed", price:100.29, term:3.0, amort:false },
+        { name:"«Каршеринг Руссия» 001Р-08*", isin:"RU000A10F512", currency:"RUB", rating:"BBB+", rateVal:22.0, rateType:"fixed", price:99.71, term:3.0, amort:true },
+        { name:"Реиннольц 001Р-05", isin:"RU000A10F6V1", currency:"RUB", rating:"BB-", rateVal:25.5, rateType:"fixed", price:100.37, term:5.0, amort:false },
+        { name:"ГПБ 006Р-05Р", isin:"RU000A10EH76", currency:"RUB", rating:"AA+", rateVal:0, rateType:"discount", price:53.23, term:4.8333, isDiscount:true }
+    ];
+
+    // Расчёт доходности
+    function calcYieldYTM(bond) {
+        if (bond.isDiscount && bond.term > 0) {
+            let priceRatio = bond.price / 100;
+            let y = ((1/priceRatio) - 1) / bond.term * 100;
+            return y.toFixed(2) + "%";
+        }
+        if (bond.rateType === "floating" && bond.spread) {
+            let keyRate = 21.0;
+            let currCoupon = keyRate + bond.spread;
+            let ytm = (currCoupon / (bond.price/100));
+            return ytm.toFixed(2) + "% (при КС=21%)";
+        }
+        if (bond.rateType === "fixed" && bond.price > 0) {
+            let ytm = (bond.rateVal / (bond.price/100));
+            return ytm.toFixed(2) + "%";
+        }
+        return "—";
+    }
+
+    // Отрисовка предстоящих
+    function renderUpcoming() {
+        const search = document.getElementById('searchUp').value.toLowerCase();
+        const ratingFilter = document.getElementById('ratingUp').value;
+        const currencyFilter = document.getElementById('currencyUp').value;
+        const filtered = upcomingBonds.filter(b => {
+            const matchSearch = b.name.toLowerCase().includes(search) || (b.rating && b.rating.toLowerCase().includes(search));
+            const matchRating = ratingFilter === 'all' || b.rating === ratingFilter;
+            const matchCurrency = currencyFilter === 'all' || b.currency === currencyFilter;
+            return matchSearch && matchRating && matchCurrency;
+        });
+        const tbody = document.getElementById('upcomingBody');
+        tbody.innerHTML = filtered.map(b => {
+            let riskClass = (b.rating && (b.rating.includes('B') && b.rating !== 'BBB+')) ? 'risk-row' : '';
+            return `<tr class="${riskClass}">
+                <td><strong>${b.name}</strong> ${b.features ? `<span class="chip">${b.features}</span>` : ''}</td>
+                <td>${b.currency} ${b.currency !== 'RUB' ? '🌍' : ''}</td>
+                <td>${b.rating}</td>
+                <td>${b.rate}</td>
+                <td>${b.type}</td>
+                <td>${b.period}</td>
+                <td>${b.maturity}</td>
+                <td>${b.collection}</td>
+                <td>${b.features || '—'}</td>
+                <td>${b.qualified ? '⭐ Да' : 'Нет'}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    // Отрисовка размещённых
+    function renderPlaced() {
+        const search = document.getElementById('searchPl').value.toLowerCase();
+        const ratingFilter = document.getElementById('ratingPl').value;
+        const currencyFilter = document.getElementById('currencyPl').value;
+        const filtered = placedBonds.filter(b => {
+            const matchSearch = b.name.toLowerCase().includes(search);
+            const matchRating = ratingFilter === 'all' || b.rating === ratingFilter;
+            const matchCurrency = currencyFilter === 'all' || b.currency === currencyFilter;
+            return matchSearch && matchRating && matchCurrency;
+        });
+        const tbody = document.getElementById('placedBody');
+        tbody.innerHTML = filtered.map(b => {
+            let yieldStr = calcYieldYTM(b);
+            let yieldNum = parseFloat(yieldStr);
+            let highYield = !isNaN(yieldNum) && yieldNum > 20;
+            let lowYield = !isNaN(yieldNum) && yieldNum < 12;
+            let yieldClass = highYield ? 'yield-high' : (lowYield ? 'yield-low' : '');
+            let riskRow = (b.rating && (b.rating.includes('B') || b.rating === 'BBB-') && b.rating !== 'BBB+') ? 'risk-row' : '';
+            let rateDisplay = '';
+            if (b.rateType === 'fixed') rateDisplay = b.rateVal + '%';
+            else if (b.rateType === 'floating') rateDisplay = `КС+${b.spread}%`;
+            else if (b.rateType === 'discount') rateDisplay = 'дисконт';
+            else rateDisplay = '—';
+            return `<tr class="${riskRow}">
+                <td><strong>${b.name}</strong></td>
+                <td>${b.isin || '—'}</td>
+                <td>${b.currency} ${b.currency!=='RUB'?'🌍':''}</td>
+                <td>${b.rating}</td>
+                <td>${rateDisplay}</td>
+                <td>${b.price.toFixed(2)}%</td>
+                <td class="${yieldClass}">${yieldStr}</td>
+                <td>${b.term}</td>
+                <td>${b.amort ? '🔄' : '—'}</td>
+                <td>${b.offer ? '🔁' : '—'}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    // Переключение вкладок
+    function initTabs() {
+        const btns = document.querySelectorAll('.tab-btn');
+        const panels = {
+            upcoming: document.getElementById('upcomingPanel'),
+            placed: document.getElementById('placedPanel'),
+            summary: document.getElementById('summaryPanel')
+        };
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.getAttribute('data-tab');
+                Object.values(panels).forEach(p => p.style.display = 'none');
+                if (tab === 'upcoming') panels.upcoming.style.display = 'block';
+                else if (tab === 'placed') panels.placed.style.display = 'block';
+                else if (tab === 'summary') panels.summary.style.display = 'block';
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if (tab === 'placed') renderPlaced();
+            });
+        });
+    }
+
+    // События фильтров
+    function bindFilters() {
+        document.getElementById('searchUp').addEventListener('input', () => renderUpcoming());
+        document.getElementById('ratingUp').addEventListener('change', () => renderUpcoming());
+        document.getElementById('currencyUp').addEventListener('change', () => renderUpcoming());
+        document.getElementById('searchPl').addEventListener('input', () => renderPlaced());
+        document.getElementById('ratingPl').addEventListener('change', () => renderPlaced());
+        document.getElementById('currencyPl').addEventListener('change', () => renderPlaced());
+        renderUpcoming();
+        renderPlaced();
+    }
+
+    window.onload = () => {
+        initTabs();
+        bindFilters();
+    };
+</script>
+</body>
+</html>
